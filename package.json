@@ -1,0 +1,12 @@
+{
+  "name": "meesho-clone",
+  "version": "1.0.0",
+  "description": "Ultra-realistic 100% responsive Meesho Clone with full e-commerce features, mega menu, cart, checkout, orders, filters, and authentic Meesho UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["meesho", "ecommerce", "clone", "shopping"],
+  "author": "Antigravity",
+  "license": "MIT"
+}

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meesho - Online Shopping Site for Fashion, Electronics, Home & More</title>
+  <meta name="description" content="Shop online for fashion, electronics, home decor, beauty products and more at lowest prices. Free Delivery, Cash on Delivery, Easy Returns.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            meesho: {
+              magenta: '#9f2089',
+              dark: '#80146d',
+              pink: '#f43397',
+              lightPink: '#fdebf4',
+              green: '#23b475',
+              greenDark: '#038d63',
+              cardBg: '#ffffff',
+              border: '#e7e7e7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">̥
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-pink-100 selection:text-meesho-magenta">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-purple-900 via-meesho-magenta to-pink-600 text-white text-xs py-1.5 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-4">
+    <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-3.5 h-3.5"></i> Free Delivery on All Orders</span>
+    <span class="hidden md:inline">•</span>
+    <span class="hidden md:flex items-center gap-1.5"><i data-lucide="badge-percent" class="w-3.5 h-3.5"></i> Lowest Prices Guaranteed</span>
+    <span class="hidden md:inline">•</span>
+    <span class="hidden md:flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> 7 Days Easy Returns</span>
+  </div>
+
+  <!-- Header -->
+  <header class="meesho-header bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      
+      <!-- Main Nav Row -->
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- Left: Logo & Search -->
+        <div class="flex items-center gap-6 flex-1 max-w-3xl">
+          <!-- Logo -->
+          <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="flex items-center gap-1 select-none">
+            <span class="meesho-logo">meesho<span class="meesho-logo-dot">.</span></span>
+          </a>
+
+          <!-- Search Bar -->
+          <div class="relative flex-1 hidden sm:block">
+            <div class="relative flex items-center">
+              <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 pointer-events-none"></i>
+              <input 
+                id="search-input" 
+                type="text" 
+                placeholder="Try Saree, Kurti, T-shirt or Search by Product Code" 
+                class="meesho-search-input w-full pl-10 pr-10 py-2.5 text-sm bg-gray-50 hover:bg-white focus:bg-white text-gray-700 placeholder-gray-400"
+                autocomplete="off"
+              >
+              <button id="clear-search-btn" class="hidden absolute right-3 text-gray-400 hover:text-gray-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Live Search Suggestions Dropdown -->
+            <div id="search-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-lg shadow-xl z-50 overflow-hidden divide-y divide-gray-100 max-h-80 overflow-y-auto">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Action Items -->
+        <div class="flex items-center gap-3 sm:gap-6 text-sm text-gray-700">
+          
+          <!-- Download App -->
+          <button id="download-app-btn" class="hidden lg:flex items-center gap-2 hover:text-meesho-magenta font-medium py-2 px-3 rounded-lg hover:bg-pink-50 transition">
+            <i data-lucide="smartphone" class="w-4 h-4 text-meesho-magenta"></i>
+            <span>Download App</span>
+          </button>
+
+          <span class="hidden lg:block w-px h-6 bg-gray-200"></span>
+
+          <!-- Become a Supplier -->
+          <button id="become-supplier-btn" class="hidden md:flex items-center gap-2 hover:text-meesho-magenta font-medium py-2 px-3 rounded-lg hover:bg-pink-50 transition">
+            <i data-lucide="store" class="w-4 h-4 text-meesho-magenta"></i>
+            <span>Become a Supplier</span>
+          </button>
+
+          <span class="hidden md:block w-px h-6 bg-gray-200"></span>
+
+          <!-- Newsroom -->
+          <a href="#newsroom" onclick="showToast('Newsroom portal: Latest press releases & announcements', 'info'); return false;" class="hidden xl:block hover:text-meesho-magenta font-medium py-2 px-2">
+            Newsroom
+          </a>
+
+          <!-- User Profile Dropdown -->
+          <div class="relative group">
+            <button id="user-profile-btn" class="flex flex-col items-center justify-center p-2 rounded-lg hover:bg-pink-50 hover:text-meesho-magenta transition text-gray-700">
+              <i data-lucide="user" class="w-5 h-5"></i>
+              <span class="text-xs font-medium mt-0.5" id="user-display-name">Profile</span>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="absolute right-0 top-full mt-1 w-64 bg-white border border-gray-200 rounded-xl shadow-xl py-3 px-2 hidden group-hover:block hover:block z-50">
+              <div class="px-3 py-2 border-b border-gray-100">
+                <p class="font-bold text-gray-900" id="dropdown-welcome-text">Hello User</p>
+                <p class="text-xs text-gray-500 mt-0.5">To access your Meesho account</p>
+                <button id="profile-auth-btn" class="w-full mt-2 py-1.5 bg-meesho-magenta text-white font-semibold rounded text-sm hover:bg-meesho-dark transition">
+                  Sign In / Sign Up
+                </button>
+              </div>
+
+              <div class="py-2">
+                <a href="#orders" id="my-orders-link" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-pink-50 hover:text-meesho-magenta rounded-lg transition">
+                  <i data-lucide="package" class="w-4 h-4 text-meesho-magenta"></i>
+                  <span>My Orders</span>
+                </a>
+                <a href="#wishlist" id="my-wishlist-link" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-pink-50 hover:text-meesho-magenta rounded-lg transition">
+                  <i data-lucide="heart" class="w-4 h-4 text-meesho-pink"></i>
+                  <span>Wishlist (<span id="wishlist-count-badge">0</span>)</span>
+                </a>
+                <a href="#supplier" onclick="openSupplierModal(); return false;" class="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-pink-50 hover:text-meesho-magenta rounded-lg transition">
+                  <i data-lucide="store" class="w-4 h-4 text-gray-500"></i>
+                  <span>Seller Hub</span>
+                </a>
+              </div>
+
+              <div class="pt-2 border-t border-gray-100 px-3">
+                <p class="text-[11px] text-gray-400">Meesho Safe & Secure Shopping</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Icon with Badge -->
+          <button id="cart-drawer-toggle-btn" class="relative flex flex-col items-center justify-center p-2 rounded-lg hover:bg-pink-50 hover:text-meesho-magenta transition text-gray-700">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="text-xs font-medium mt-0.5">Cart</span>
+            <span id="cart-badge-count" class="absolute 1 -top-1 -right-1 bg-meesho-pink text-white text-[11px] font-bold px-1.5 py-0.2 rounded-full min-w-[20px] text-center shadow-sm">
+              0
+            </span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar (Visible only on small screens) -->
+      <div class="sm:hidden pb-3">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 pointer-events-none"></i>
+          <input 
+            id="mobile-search-input" 
+            type="text" 
+            placeholder="Search by product, saree, kurti..." 
+            class="meesho-search-input w-full pl-9 pr-8 py-2 text-sm bg-gray-50 text-gray-700"
+          >
+        </div>
+      </div>
+
+      <!-- Categories Mega Menu Navigation Bar -->
+      <nav class="hidden lg:flex items-center justify-between border-t border-gray-200 overflow-x-auto text-sm" id="mega-nav-bar">
+        <!-- Rendered by JavaScript for authentic hover mega menu -->
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Hero Promotional Banner -->
+    <section class="hero-gradient p-6 sm:p-10 rounded-2xl relative overflow-hidden shadow-sm border border-pink-100">
+      <div class="max-w-2xl relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-bold text-meesho-magenta shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-meesho-pink"></i>
+          <span>Lowest Prices Guaranteed Every Day</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+          Lowest Prices, <br>
+          <span class="text-meesho-magenta">Best Quality</span> Shopping
+        </h1>
+        <p class="text-gray-600 text-sm sm:text-base">
+          50 Lakh+ Style Trends & Home Essentials starting directly from verified manufacturers at wholesale rates.
+        </p>
+
+        <!-- Highlights Row -->
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+          <div class="flex items-center gap-2 bg-white/80 backdrop-blur p-2.5 rounded-xl border border-pink-100">
+            <div class="w-8 h-8 rounded-full bg-pink-100 text-meesho-magenta flex items-center justify-center shrink-0">
+              <i data-lucide="truck" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-gray-800">Free Delivery</p>
+              <p class="text-[10px] text-gray-500">On all orders</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-white/80 backdrop-blur p-2.5 rounded-xl border border-pink-100">
+            <div class="w-8 h-8 rounded-full bg-pink-100 text-meesho-magenta flex items-center justify-center shrink-0">
+              <i data-lucide="banknote" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-gray-800">Cash on Delivery</p>
+              <p class="text-[10px] text-gray-500">Pay at doorstep</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-white/80 backdrop-blur p-2.5 rounded-xl border border-pink-100">
+            <div class="w-8 h-8 rounded-full bg-pink-100 text-meesho-magenta flex items-center justify-center shrink-0">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-gray-800">Easy Returns</p>
+              <p class="text-[10px] text-gray-500">7 Days instant refund</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center gap-3">
+          <a href="#product-catalog" class="btn-meesho-primary px-6 py-3 rounded-lg text-sm font-bold shadow-md shadow-pink-200 inline-flex items-center gap-2">
+            <span>Explore Products</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <button onclick="openSupplierModal()" class="btn-meesho-outline px-5 py-3 rounded-lg text-sm font-semibold">
+            Become a Seller
+          </button>
+        </div>
+      </div>
+
+      <!-- Decorative Right Illustration/Banner Image -->
+      <div class="hidden lg:block absolute right-6 -bottom-6 w-96 h-full pointer-events-none opacity-90">
+        <img 
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" 
+          alt="Meesho Shopping Fashion" 
+          class="w-full h-full object-cover rounded-2xl shadow-xl mask-radial"
+          style="mask-image: radial-gradient(circle, black 65%, transparent 100%);"
+        >
+      </div>
+    </section>
+
+    <!-- Budget Buys Quick Filters -->
+    <section class="bg-white p-4 sm:p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-7 bg-meesho-magenta rounded-full"></span>
+        <div>
+          <h3 class="font-bold text-gray-900 text-base">Budget Deals For You</h3>
+          <p class="text-xs text-gray-500">Handpicked trending selections at unbelievable prices</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="filterByBudget(99)" class="px-4 py-2 bg-pink-50 hover:bg-pink-100 text-meesho-magenta font-bold rounded-lg text-xs transition border border-pink-200">
+          Under ₹99
+        </button>
+        <button onclick="filterByBudget(199)" class="px-4 py-2 bg-pink-50 hover:bg-pink-100 text-meesho-magenta font-bold rounded-lg text-xs transition border border-pink-200">
+          Under ₹199
+        </button>
+        <button onclick="filterByBudget(299)" class="px-4 py-2 bg-pink-50 hover:bg-pink-100 text-meesho-magenta font-bold rounded-lg text-xs transition border border-pink-200">
+          Under ₹299
+        </button>
+        <button onclick="filterByBudget(499)" class="px-4 py-2 bg-pink-50 hover:bg-pink-100 text-meesho-magenta font-bold rounded-lg text-xs transition border border-pink-200">
+          Under ₹499
+        </button>
+        <button onclick="resetAllFilters()" class="px-3 py-2 text-xs font-semibold text-gray-500 hover:text-gray-800 underline">
+          Reset Filter
+        </button>
+      </div>
+    </section>
+
+    <!-- Top Categories Circles Slider/Grid -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+          <span>Top Categories to Explore</span>
+          <span class="text-xs font-normal text-gray-500">(Click to view items)</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3 sm:gap-4 text-center" id="circle-categories-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Main Catalog: Sidebar Filters + Products Grid -->
+    <section id="product-catalog" class="pt-4">
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        
+        <!-- Left Filter Sidebar -->
+        <aside class="w-full lg:w-64 bg-white p-5 rounded-xl border border-gray-200 shadow-sm shrink-0 space-y-6">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h3 class="font-bold text-gray-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-meesho-magenta"></i>
+              <span>Filters</span>
+            </h3>
+            <button onclick="resetAllFilters()" class="text-xs font-semibold text-meesho-magenta hover:underline">
+              Clear All
+            </button>
+          </div>
+
+          <!-- Active Filter Tags Display -->
+          <div id="active-filter-chips" class="flex flex-wrap gap-1.5 empty:hidden">
+            <!-- Dynamic tags -->
+          </div>
+
+          <!-- Gender Filter -->
+          <div class="space-y-2 border-b border-gray-100 pb-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Gender</h4>
+            <div class="space-y-1.5 text-sm text-gray-700">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="gender-filter" value="All" checked onchange="handleGenderFilter(this.value)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span>All</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="gender-filter" value="Women" onchange="handleGenderFilter(this.value)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span>Women</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="gender-filter" value="Men" onchange="handleGenderFilter(this.value)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span>Men</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="gender-filter" value="Kids" onchange="handleGenderFilter(this.value)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span>Kids</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="space-y-2 border-b border-gray-100 pb-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Price</h4>
+            <div class="space-y-1.5 text-sm text-gray-700">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="checkbox" value="0-199" onchange="handlePriceCheckbox(this)" class="rounded text-meesho-magenta focus:ring-meesho-magenta">
+                <span>Under ₹199</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="checkbox" value="200-499" onchange="handlePriceCheckbox(this)" class="rounded text-meesho-magenta focus:ring-meesho-magenta">
+                <span>₹200 - ₹499</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="checkbox" value="500-999" onchange="handlePriceCheckbox(this)" class="rounded text-meesho-magenta focus:ring-meesho-magenta">
+                <span>₹500 - ₹999</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="checkbox" value="1000-99999" onchange="handlePriceCheckbox(this)" class="rounded text-meesho-magenta focus:ring-meesho-magenta">
+                <span>₹1000 and Above</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="space-y-2 border-b border-gray-100 pb-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Rating</h4>
+            <div class="space-y-1.5 text-sm text-gray-700">
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="rating-filter" value="4.0" onchange="handleRatingFilter(4.0)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span class="flex items-center gap-1">4.0 <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> & above</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="rating-filter" value="3.5" onchange="handleRatingFilter(3.5)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span class="flex items-center gap-1">3.5 <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> & above</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer hover:text-meesho-magenta">
+                <input type="radio" name="rating-filter" value="3.0" onchange="handleRatingFilter(3.0)" class="text-meesho-magenta focus:ring-meesho-magenta">
+                <span class="flex items-center gap-1">3.0 <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> & above</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Colors Filter -->
+          <div class="space-y-2 border-b border-gray-100 pb-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Color</h4>
+            <div class="flex flex-wrap gap-2 pt-1" id="color-filters-container">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Fabric Filter -->
+          <div class="space-y-2 border-b border-gray-100 pb-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Fabric</h4>
+            <div class="space-y-1.5 text-sm text-gray-700" id="fabric-filters-container">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Mall / Trusted Trust Badges Filter -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">Assured Badges</h4>
+            <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700 hover:text-meesho-magenta">
+              <input type="checkbox" id="meesho-mall-checkbox" onchange="handleMallFilter(this.checked)" class="rounded text-meesho-magenta focus:ring-meesho-magenta">
+              <span class="mall-badge">Meesho Mall</span>
+            </label>
+          </div>
+
+        </aside>
+
+        <!-- Right Product Grid Area -->
+        <div class="flex-1 w-full space-y-4">
+          
+          <!-- Top Sort & Result Count Bar -->
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-gray-900" id="catalog-title">Products For You</h2>
+              <p class="text-xs text-gray-500" id="product-results-count">Showing 16 products</p>
+            </div>
+
+            <!-- Sort By Dropdown -->
+            <div class="flex items-center gap-2 self-end sm:self-auto text-sm">
+              <span class="text-gray-500 text-xs font-medium">Sort by:</span>
+              <select id="sort-select" onchange="handleSortChange(this.value)" class="border border-gray-300 rounded-lg px-3 py-1.5 bg-white text-gray-700 text-xs font-semibold focus:outline-none focus:border-meesho-magenta">
+                <option value="relevance">Relevance</option>
+                <option value="price-low-high">Price: Low to High</option>
+                <option value="price-high-low">Price: High to Low</option>
+                <option value="rating-high-low">Rating: High to Low</option>
+                <option value="newest">New Arrivals</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="no-products-view" class="hidden bg-white p-12 text-center rounded-xl border border-gray-200 space-y-4">
+            <div class="w-16 h-16 mx-auto bg-pink-50 text-meesho-magenta rounded-full flex items-center justify-center">
+              <i data-lucide="package-search" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">No matching products found</h3>
+            <p class="text-sm text-gray-500 max-w-sm mx-auto">Try adjusting your filters or search keywords to find what you're looking for.</p>
+            <button onclick="resetAllFilters()" class="btn-meesho-primary px-5 py-2 rounded-lg text-sm font-semibold">
+              Reset Filters
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Product Details Modal (Quick View & Full Specs) -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8">
+      
+      <!-- Close button -->
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 hover:bg-gray-200 p-2 rounded-full transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Modal Body (Two Column Details) -->
+      <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Rendered by JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Sliding Cart Drawer -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-gray-200 flex items-center justify-between bg-white">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-meesho-magenta"></i>
+        <h3 class="font-bold text-gray-900 text-base">Your Cart (<span id="cart-drawer-count">0</span>)</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="text-gray-400 hover:text-gray-700 p-1.5 rounded-full hover:bg-gray-100">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Content (Scrollable) -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4" id="cart-items-container">
+      <!-- Items dynamically populated -->
+    </div>
+
+    <!-- Drawer Footer / Pricing Summary -->
+    <div id="cart-drawer-footer" class="border-t border-gray-200 p-4 bg-gray-50 space-y-3">
+      
+      <!-- Coupon Box -->
+      <div class="bg-white p-3 rounded-lg border border-dashed border-meesho-magenta space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-meesho-magenta flex items-center gap-1">
+            <i data-lucide="tag" class="w-3.5 h-3.5"></i> Apply Coupon
+          </span>
+          <span class="text-[10px] text-gray-400">Available: MEESHO50, FIRST100</span>
+        </div>
+        <div class="flex gap-2">
+          <input 
+            type="text" 
+            id="coupon-input" 
+            placeholder="Enter coupon code" 
+            class="flex-1 uppercase text-xs px-3 py-1.5 border border-gray-300 rounded focus:border-meesho-magenta outline-none font-semibold"
+          >
+          <button onclick="applyCoupon()" class="px-3 py-1.5 bg-meesho-magenta text-white font-bold text-xs rounded hover:bg-meesho-dark transition">
+            Apply
+          </button>
+        </div>
+        <div id="applied-coupon-tag" class="hidden text-xs text-green-700 font-semibold flex items-center justify-between">
+          <span id="applied-coupon-text"></span>
+          <button onclick="removeCoupon()" class="text-red-500 hover:underline text-[10px]">Remove</button>
+        </div>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="space-y-1.5 text-xs text-gray-600">
+        <div class="flex justify-between">
+          <span>Total Product Price</span>
+          <span id="cart-subtotal-price" class="font-semibold text-gray-800">₹0</span>
+        </div>
+        <div class="flex justify-between text-green-600">
+          <span>Total Discounts</span>
+          <span id="cart-discount-price" class="font-semibold">- ₹0</span>
+        </div>
+        <div class="flex justify-between text-green-600" id="coupon-row" style="display: none;">
+          <span>Coupon Discount</span>
+          <span id="cart-coupon-price" class="font-semibold">- ₹0</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Delivery Fee</span>
+          <span class="font-semibold text-green-600 uppercase">FREE</span>
+        </div>
+        <div class="border-t border-gray-200 pt-2 flex justify-between text-sm font-bold text-gray-900">
+          <span>Order Total</span>
+          <span id="cart-grand-total" class="text-meesho-magenta">₹0</span>
+        </div>
+      </div>
+
+      <!-- Checkout Button -->
+      <button onclick="openCheckoutModal()" class="w-full btn-meesho-primary py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md">
+        <span>Proceed to Checkout</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- Multi-step Checkout Modal -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8 max-w-2xl">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 bg-gray-100 hover:bg-gray-200 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Stepper Indicator -->
+      <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
+        <div class="flex items-center gap-2">
+          <span id="step-1-indicator" class="w-7 h-7 rounded-full bg-meesho-magenta text-white text-xs font-bold flex items-center justify-center">1</span>
+          <span class="text-xs sm:text-sm font-bold text-gray-900">Delivery Address</span>
+        </div>
+        <div class="w-12 h-0.5 bg-gray-200"></div>
+        <div class="flex items-center gap-2">
+          <span id="step-2-indicator" class="w-7 h-7 rounded-full bg-gray-200 text-gray-700 text-xs font-bold flex items-center justify-center">2</span>
+          <span class="text-xs sm:text-sm font-medium text-gray-500" id="step-2-label">Payment</span>
+        </div>
+        <div class="w-12 h-0.5 bg-gray-200"></div>
+        <div class="flex items-center gap-2">
+          <span id="step-3-indicator" class="w-7 h-7 rounded-full bg-gray-200 text-gray-700 text-xs font-bold flex items-center justify-center">3</span>
+          <span class="text-xs sm:text-sm font-medium text-gray-500" id="step-3-label">Summary</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Address Form -->
+      <div id="checkout-step-1" class="space-y-4">
+        <h4 class="font-bold text-gray-800 text-base">Enter Delivery Address</h4>
+        <form onsubmit="handleAddressSubmit(event)" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">Full Name *</label>
+              <input type="text" id="addr-name" required placeholder="e.g. Rahul Sharma" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">Mobile Number *</label>
+              <input type="tel" id="addr-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-700 mb-1">Flat / House No. / Building Name *</label>
+            <input type="text" id="addr-house" required placeholder="Flat 402, Royal Residency" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-700 mb-1">Road Name / Area / Colony *</label>
+            <input type="text" id="addr-street" required placeholder="Near Metro Station, Sector 18" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">Pincode *</label>
+              <input type="text" id="addr-pincode" required pattern="[0-9]{6}" placeholder="110001" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">City *</label>
+              <input type="text" id="addr-city" required placeholder="New Delhi" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">State *</label>
+              <input type="text" id="addr-state" required placeholder="Delhi" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full btn-meesho-primary py-3 rounded-xl text-sm font-bold mt-4">
+            Deliver to this Address
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Payment Method -->
+      <div id="checkout-step-2" class="hidden space-y-4">
+        <h4 class="font-bold text-gray-800 text-base">Select Payment Method</h4>
+        <div class="space-y-3">
+          
+          <label class="flex items-center justify-between p-3.5 border-2 border-meesho-magenta rounded-xl bg-pink-50/40 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="payment-method" value="COD" checked class="text-meesho-magenta focus:ring-meesho-magenta">
+              <div>
+                <p class="font-bold text-xs text-gray-900">Cash on Delivery (COD)</p>
+                <p class="text-[11px] text-gray-500">Pay cash or UPI at the time of doorstep delivery</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded">Popular</span>
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 border border-gray-200 rounded-xl hover:border-gray-300 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="payment-method" value="UPI" class="text-meesho-magenta focus:ring-meesho-magenta">
+              <div>
+                <p class="font-bold text-xs text-gray-900">UPI (Google Pay, PhonePe, Paytm, QR)</p>
+                <p class="text-[11px] text-gray-500">Instant refund in case of cancellation</p>
+              </div>
+            </div>
+            <div class="flex gap-1.5 text-xs text-gray-400">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+            </div>
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 border border-gray-200 rounded-xl hover:border-gray-300 cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="payment-method" value="CARD" class="text-meesho-magenta focus:ring-meesho-magenta">
+              <div>
+                <p class="font-bold text-xs text-gray-900">Credit / Debit Card</p>
+                <p class="text-[11px] text-gray-500">Visa, MasterCard, RuPay, Maestro</p>
+              </div>
+            </div>
+            <i data-lucide="credit-card" class="w-4 h-4 text-gray-400"></i>
+          </label>
+
+        </div>
+
+        <div class="pt-4 flex gap-3">
+          <button onclick="goToCheckoutStep(1)" class="w-1/3 btn-meesho-outline py-2.5 rounded-xl text-xs font-bold">
+            Back
+          </button>
+          <button onclick="goToCheckoutStep(3)" class="w-2/3 btn-meesho-primary py-2.5 rounded-xl text-xs font-bold">
+            Review Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Order Confirmation / Place Order -->
+      <div id="checkout-step-3" class="hidden space-y-4">
+        <h4 class="font-bold text-gray-800 text-base">Order Summary & Confirmation</h4>
+        
+        <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 space-y-2 text-xs">
+          <div class="flex justify-between items-start">
+            <span class="font-bold text-gray-700">Delivering To:</span>
+            <button onclick="goToCheckoutStep(1)" class="text-meesho-magenta font-semibold hover:underline">Change</button>
+          </div>
+          <p id="summary-address-text" class="text-gray-600 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 space-y-2 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-gray-700">Payment Option:</span>
+            <span id="summary-payment-mode" class="font-semibold text-gray-900">Cash On Delivery</span>
+          </div>
+          <div class="flex justify-between items-center text-sm font-extrabold text-meesho-magenta pt-1 border-t border-gray-200">
+            <span>Final Amount to Pay:</span>
+            <span id="summary-final-total">₹0</span>
+          </div>
+        </div>
+
+        <button onclick="placeFinalOrder()" class="w-full btn-meesho-primary py-3.5 rounded-xl text-base font-bold shadow-lg shadow-pink-200 flex items-center justify-center gap-2">
+          <i data-lucide="check-circle" class="w-5 h-5"></i>
+          <span>Confirm & Place Order</span>
+        </button>
+      </div>
+
+      <!-- Order Placed Success View (Confetti celebration) -->
+      <div id="order-success-view" class="hidden py-8 text-center space-y-4">
+        <div class="w-20 h-20 mx-auto bg-green-100 text-meesho-green-dark rounded-full flex items-center justify-center animate-bounce">
+          <i data-lucide="check" class="w-10 h-10 stroke-[3]"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-gray-900">Order Placed Successfully! 🎉</h3>
+        <p class="text-sm text-gray-600">Thank you for shopping on Meesho! Your order has been placed and is being packed with love.</p>
+        
+        <div class="bg-pink-50 p-4 rounded-xl border border-pink-200 max-w-sm mx-auto text-xs text-left space-y-2">
+          <p><span class="font-bold text-gray-800">Order ID:</span> <span id="placed-order-id" class="font-mono text-meesho-magenta font-bold">MEE-984210</span></p>
+          <p><span class="font-bold text-gray-800">Estimated Delivery:</span> <span class="text-gray-700 font-medium">Within 3-4 Business Days</span></p>
+          <p><span class="font-bold text-gray-800">Payment Status:</span> <span class="text-green-700 font-semibold" id="placed-order-payment">Cash On Delivery</span></p>
+        </div>
+
+        <!-- Tracking Timeline -->
+        <div class="max-w-md mx-auto py-4">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-gray-600">
+            <span class="text-meesho-magenta font-bold">● Placed</span>
+            <span>○ Packed</span>
+            <span>○ Shipped</span>
+            <span>○ Delivered</span>
+          </div>
+          <div class="w-full bg-gray-200 h-1.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-meesho-magenta h-full w-1/4"></div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-center gap-3">
+          <button onclick="viewMyOrdersModal()" class="btn-meesho-outline px-6 py-2.5 rounded-xl text-xs font-bold">
+            View My Orders
+          </button>
+          <button onclick="closeCheckoutModal(); window.scrollTo({top: 0, behavior: 'smooth'});" class="btn-meesho-primary px-6 py-2.5 rounded-xl text-xs font-bold">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Authentication / Sign In Modal -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8 max-w-md">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center space-y-2 mb-6">
+        <span class="meesho-logo text-2xl">meesho<span class="meesho-logo-dot">.</span></span>
+        <h3 class="text-lg font-bold text-gray-900">Sign Up / Log In</h3>
+        <p class="text-xs text-gray-500">Sign in to track orders, manage wishlist and save addresses</p>
+      </div>
+
+      <!-- Step 1: Phone number -->
+      <div id="auth-step-phone" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number</label>
+          <div class="flex border border-gray-300 rounded-lg overflow-hidden focus-within:border-meesho-magenta">
+            <span class="bg-gray-100 text-gray-600 text-xs font-bold px-3 py-2.5 border-r border-gray-300 flex items-center">+91</span>
+            <input 
+              type="tel" 
+              id="auth-phone-input" 
+              placeholder="Enter 10 digit mobile number" 
+              class="w-full text-xs p-2.5 outline-none font-medium"
+              pattern="[0-9]{10}"
+              maxlength="10"
+            >
+          </div>
+        </div>
+
+        <button onclick="sendAuthOTP()" class="w-full btn-meesho-primary py-2.5 rounded-lg text-xs font-bold shadow-md">
+          Send OTP
+        </button>
+      </div>
+
+      <!-- Step 2: OTP verification -->
+      <div id="auth-step-otp" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Enter 6-Digit OTP</label>
+          <input 
+            type="text" 
+            id="auth-otp-input" 
+            placeholder="e.g. 123456" 
+            class="w-full text-center tracking-widest text-lg font-bold p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none"
+            maxlength="6"
+          >
+          <p class="text-[11px] text-gray-500 mt-1 text-center">Use demo OTP: <strong class="text-meesho-magenta">123456</strong> or any 6 digits</p>
+        </div>
+
+        <button onclick="verifyAuthOTP()" class="w-full btn-meesho-primary py-2.5 rounded-lg text-xs font-bold shadow-md">
+          Verify & Log In
+        </button>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-gray-100 text-center">
+        <p class="text-[11px] text-gray-400">By continuing, you agree to Meesho's Terms of Service and Privacy Policy</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Become a Supplier Modal -->
+  <div id="supplier-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8 max-w-xl">
+      <button onclick="closeSupplierModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-pink-100 text-meesho-magenta rounded-full text-xs font-bold">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Meesho Supplier Hub
+        </div>
+        <h3 class="text-2xl font-extrabold text-gray-900">Sell to 14+ Crore Customers at 0% Commission</h3>
+        <p class="text-xs text-gray-600">Grow your business with India's fastest-growing e-commerce marketplace for manufacturers and resellers.</p>
+
+        <div class="grid grid-cols-3 gap-2 py-2 text-center">
+          <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+            <p class="text-lg font-extrabold text-meesho-magenta">0%</p>
+            <p class="text-[11px] text-gray-500 font-medium">Commission Fee</p>
+          </div>
+          <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+            <p class="text-lg font-extrabold text-meesho-magenta">7 Days</p>
+            <p class="text-[11px] text-gray-500 font-medium">Payment Cycle</p>
+          </div>
+          <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+            <p class="text-lg font-extrabold text-meesho-magenta">Lowest</p>
+            <p class="text-[11px] text-gray-500 font-medium">Shipping Cost</p>
+          </div>
+        </div>
+
+        <form onsubmit="handleSupplierRegistration(event)" class="space-y-3 pt-2">
+          <div>
+            <label class="block text-xs font-medium text-gray-700 mb-1">Company / Store Name *</label>
+            <input type="text" required placeholder="e.g. Surat Fashion Tex" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">Mobile Number *</label>
+              <input type="tel" required pattern="[0-9]{10}" placeholder="10-digit number" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-700 mb-1">GSTIN (Optional)</label>
+              <input type="text" placeholder="24AAAAA0000A1Z5" class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none uppercase">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-700 mb-1">Primary Product Category *</label>
+            <select class="w-full text-xs p-2.5 border border-gray-300 rounded-lg focus:border-meesho-magenta outline-none bg-white">
+              <option>Women Ethnic (Sarees, Kurtis)</option>
+              <option>Men Fashion (T-shirts, Shirts, Jeans)</option>
+              <option>Home & Kitchen Essentials</option>
+              <option>Jewellery & Accessories</option>
+              <option>Electronics & Gadgets</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full btn-meesho-primary py-3 rounded-xl text-sm font-bold shadow-md">
+            Register as Meesho Supplier
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download App QR Modal -->
+  <div id="download-app-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8 max-w-sm text-center">
+      <button onclick="closeDownloadAppModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+        <div class="w-12 h-12 mx-auto bg-pink-100 text-meesho-magenta rounded-full flex items-center justify-center">
+          <i data-lucide="smartphone" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900">Download the Meesho App</h3>
+        <p class="text-xs text-gray-500">Scan QR code with your phone camera to install from Google Play Store or Apple App Store</p>
+        
+        <!-- Authentic QR Code Simulation -->
+        <div class="bg-gray-100 p-4 rounded-xl inline-block border border-gray-200">
+          <img 
+            src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://meesho.com" 
+            alt="Meesho App QR Code" 
+            class="w-40 h-40 mx-auto rounded"
+          >
+        </div>
+
+        <p class="text-[11px] font-semibold text-meesho-magenta">Enjoy Extra 15% Off On First Order On App!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div id="orders-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8 max-w-2xl">
+      <button onclick="closeOrdersModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 border-b border-gray-200 pb-3">
+          <i data-lucide="package" class="w-5 h-5 text-meesho-magenta"></i>
+          <h3 class="text-lg font-bold text-gray-900">My Orders</h3>
+        </div>
+
+        <div id="orders-list-container" class="space-y-3 max-h-96 overflow-y-auto">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="modal-overlay">
+    <div class="modal-content relative p-6 sm:p-8 max-w-2xl">
+      <button onclick="closeWishlistModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-2 rounded-full">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 border-b border-gray-200 pb-3">
+          <i data-lucide="heart" class="w-5 h-5 text-meesho-pink"></i>
+          <h3 class="text-lg font-bold text-gray-900">My Wishlist (<span id="wishlist-modal-count">0</span>)</h3>
+        </div>
+
+        <div id="wishlist-items-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-96 overflow-y-auto p-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Container for Order Celebration -->
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Mobile Bottom Navigation Bar (Authentic Meesho App Experience) -->
+  <div class="mobile-nav-bar">
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center gap-1 text-meesho-magenta">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button onclick="document.getElementById('product-catalog').scrollIntoView({behavior: 'smooth'})" class="flex flex-col items-center gap-1 text-gray-500">
+      <i data-lucide="grid" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Categories</span>
+    </button>
+    <button onclick="handleMallFilter(true)" class="flex flex-col items-center gap-1 text-gray-500">
+      <i data-lucide="shield-check" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Mall</span>
+    </button>
+    <button onclick="viewMyOrdersModal()" class="flex flex-col items-center gap-1 text-gray-500">
+      <i data-lucide="package" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Orders</span>
+    </button>
+    <button onclick="openAuthModal()" class="flex flex-col items-center gap-1 text-gray-500">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Account</span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 mt-16 pt-12 pb-16 text-gray-600 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <!-- Col 1: About -->
+      <div class="space-y-3">
+        <span class="meesho-logo">meesho<span class="meesho-logo-dot">.</span></span>
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Shop Non-Stop on Meesho! India's beloved shopping marketplace with millions of trusted products at lowest wholesale prices.
+        </p>
+        <div class="pt-2">
+          <p class="text-xs font-bold text-gray-800">Become a Supplier</p>
+          <p class="text-[11px] text-gray-500">Sell products at 0% commission with lowest shipping rates.</p>
+        </div>
+      </div>
+
+      <!-- Col 2: Careers & Policies -->
+      <div class="space-y-2">
+        <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Careers & Links</h4>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="#" class="hover:text-meesho-magenta">About Us</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Investor Relations</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Meesho Tech Blog</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Newsroom</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Careers</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Legal & Trust -->
+      <div class="space-y-2">
+        <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Legal & Policies</h4>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="#" class="hover:text-meesho-magenta">Privacy Notice</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Terms and Conditions</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Return & Refund Policy</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Grievance Officer</a></li>
+          <li><a href="#" class="hover:text-meesho-magenta">Security & Trust</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Reach Us -->
+      <div class="space-y-3">
+        <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wider">Contact Us</h4>
+        <p class="text-xs text-gray-500">
+          Fashnear Technologies Private Limited<br>
+          CIN: U74900KA2015PTC082263<br>
+          06-105-B, 06-102, (138 Wu)<br>
+          Vaishnavi Signature, No. 78/9, Outer Ring Road, Bellandur, Bengaluru-560103, Karnataka, India
+        </p>
+        <p class="text-xs font-semibold text-gray-800">E-mail: <span class="text-meesho-magenta">query@meesho.com</span></p>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+      <p>© 2026 Meesho.com. All Rights Reserved. Created with precision.</p>
+      <div class="flex items-center gap-4 text-gray-500">
+        <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5 text-green-600"></i> 100% Safe Payments</span>
+        <span class="flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5 text-green-600"></i> Genuine Products</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons on DOM ready
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
